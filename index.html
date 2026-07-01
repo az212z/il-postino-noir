@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>il Postino · إيل بوستينو — تجربة بيتزا نابولية ليلية في جدة</title>
+<meta name="description" content="إيل بوستينو — بيتزا نابولية على الحطب وباستا طازجة في أجواء مسائية راقية بجدة. تقييم ٤٫٦ على خرائط جوجل. احجز طاولتك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141110;--bg2:#1c1815;--bg3:#241e19;--char:#0d0b0a;
+  --amber:#e0a94a;--amber2:#f2c775;--amber-dk:#b9812e;
+  --tomato:#d04b32;--cream:#efe6d6;--muted:#9c9184;--line:rgba(224,169,74,.18);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--cream);line-height:1.75;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+.acc{font-family:'Cormorant Garamond',serif;font-style:italic}
+.amber{color:var(--amber)}
+
+/* preloader */
+#pre{position:fixed;inset:0;background:var(--char);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .6s}
+#pre .ring{width:70px;height:70px;border-radius:50%;border:2px solid rgba(224,169,74,.25);border-top-color:var(--amber);animation:spin 1s linear infinite}
+#pre p{color:var(--amber);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;letter-spacing:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* nav — centered pill top */
+header{position:fixed;top:18px;right:0;left:0;z-index:900;transition:.35s}
+.nav{max-width:1000px;margin:0 auto;background:rgba(20,17,16,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:60px;display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 26px;transition:.35s}
+header.scr .nav{background:rgba(13,11,10,.92);box-shadow:0 14px 40px -18px rgba(0,0,0,.8)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.2rem;color:var(--cream)}
+.brand .logo{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--amber2),var(--amber-dk));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;color:var(--char);font-size:1.1rem}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:500;font-size:.95rem}
+nav a{color:var(--muted);transition:.25s}
+nav a:hover{color:var(--amber)}
+.cta-top{background:var(--amber);color:var(--char)!important;padding:10px 22px;border-radius:40px;font-weight:800;transition:.25s;font-size:.9rem}
+.cta-top:hover{background:var(--amber2);box-shadow:0 8px 22px -8px rgba(224,169,74,.7)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--amber);border-radius:3px}
+
+.mmenu{position:fixed;top:0;bottom:0;right:0;left:auto;width:74%;max-width:320px;background:var(--bg2);z-index:950;transform:translateX(106%);transition:.35s;box-shadow:-30px 0 60px -20px #000;padding:90px 34px;display:flex;flex-direction:column;gap:24px;border-left:1px solid var(--line)}
+.mmenu.open{transform:translateX(0)}
+.mmenu a{font-size:1.25rem;font-weight:700;color:var(--cream)}
+.mmenu .close{position:absolute;top:26px;left:26px;font-size:2rem;background:none;border:0;color:var(--amber);cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:940;opacity:0;pointer-events:none;transition:.3s}
+.ov.open{opacity:1;pointer-events:auto}
+
+/* HERO — split screen */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:120px 60px 60px;background:var(--char);position:relative;overflow:hidden}
+.hero-l::before{content:"";position:absolute;top:-40%;left:-30%;width:70%;height:80%;background:radial-gradient(circle,rgba(224,169,74,.16),transparent 70%);pointer-events:none}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--amber);font-weight:700;letter-spacing:2px;font-size:.82rem;margin-bottom:24px}
+.kicker::before{content:"";width:36px;height:1px;background:var(--amber)}
+.hero-l h1{font-size:clamp(2.8rem,5.2vw,4.8rem);line-height:1.08;font-weight:800;margin-bottom:20px;position:relative}
+.hero-l h1 .it{display:block;color:var(--amber);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+.hero-l p{color:var(--muted);font-size:1.15rem;max-width:440px;margin-bottom:36px}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:15px 32px;border-radius:8px;font-weight:800;font-size:1rem;cursor:pointer;border:0;transition:.28s;display:inline-flex;align-items:center;gap:9px}
+.btn-p{background:var(--amber);color:var(--char)}
+.btn-p:hover{background:var(--amber2);transform:translateY(-3px);box-shadow:0 14px 34px -12px rgba(224,169,74,.6)}
+.btn-o{background:transparent;color:var(--cream);border:1.5px solid rgba(239,230,214,.25)}
+.btn-o:hover{border-color:var(--amber);color:var(--amber)}
+.rating-inline{display:flex;align-items:center;gap:14px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.rating-inline .num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.4rem;color:var(--amber);font-weight:600;line-height:1}
+.rating-inline .st{color:var(--amber2);font-size:.95rem;letter-spacing:2px}
+.rating-inline small{color:var(--muted);font-size:.8rem;display:block}
+.hero-r{position:relative;overflow:hidden}
+.hero-r img{width:100%;height:100%;object-fit:cover;animation:ken 20s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.08)}to{transform:scale(1.2)}}
+.hero-r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--char) 0%,transparent 30%,transparent 100%)}
+.hero-r .cap{position:absolute;bottom:34px;right:34px;z-index:3;background:rgba(13,11,10,.7);backdrop-filter:blur(8px);border:1px solid var(--line);padding:14px 22px;border-radius:12px;font-weight:700;font-size:.9rem}
+.hero-r .cap .acc{color:var(--amber);font-size:1.1rem}
+
+/* sections */
+section{padding:120px 0;position:relative}
+.rev{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.eyebrow{color:var(--amber);font-weight:700;letter-spacing:3px;font-size:.8rem;text-transform:uppercase;margin-bottom:14px}
+.h2{font-size:clamp(2.1rem,4vw,3.2rem);font-weight:800;line-height:1.18;margin-bottom:16px}
+.h2 .acc{color:var(--amber)}
+.lead{color:var(--muted);font-size:1.08rem}
+
+/* about — centered narrative with side rails */
+.about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-in{max-width:820px;margin:0 auto;text-align:center}
+.about-in .big{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.5;color:var(--cream);margin-bottom:14px}
+.about-in .big em{color:var(--amber);font-style:italic}
+.about-in p{color:var(--muted);font-size:1.08rem;margin-top:20px}
+.about-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.about-imgs figure{border-radius:var(--r);overflow:hidden;aspect-ratio:1;position:relative}
+.about-imgs img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.about-imgs figure:hover img{transform:scale(1.1)}
+.about-imgs figure:nth-child(2){transform:translateY(28px)}
+
+/* MENU — horizontal alternating rows (distinct from siteA card grid) */
+.menu-list{max-width:960px;margin:56px auto 0;display:flex;flex-direction:column;gap:0}
+.mrow{display:grid;grid-template-columns:220px 1fr auto;gap:32px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:.35s}
+.mrow:first-child{border-top:1px solid var(--line)}
+.mrow:hover{padding-right:14px}
+.mrow .thumb{width:220px;height:150px;border-radius:14px;overflow:hidden}
+.mrow .thumb img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.mrow:hover .thumb img{transform:scale(1.12)}
+.mrow .txt h3{font-size:1.5rem;font-weight:800;margin-bottom:6px;display:flex;align-items:baseline;gap:12px}
+.mrow .txt h3 .en{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--amber);font-size:1.1rem}
+.mrow .txt p{color:var(--muted);font-size:.98rem;max-width:440px}
+.mrow .tag{color:var(--amber);font-weight:700;font-size:.82rem;white-space:nowrap;border:1px solid var(--line);padding:6px 16px;border-radius:30px}
+
+/* gallery — filmstrip horizontal scroll */
+.gallery{background:var(--char)}
+.strip{display:flex;gap:18px;overflow-x:auto;padding:12px 26px 30px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{height:8px}
+.strip::-webkit-scrollbar-thumb{background:var(--amber-dk);border-radius:10px}
+.strip::-webkit-scrollbar-track{background:var(--bg3)}
+.strip figure{flex:0 0 auto;width:360px;height:440px;border-radius:var(--r);overflow:hidden;scroll-snap-align:center;position:relative}
+.strip figure.sm{width:280px;height:440px}
+.strip img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.strip figure:hover img{transform:scale(1.08)}
+.strip figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(13,11,10,.6))}
+.strip-hint{text-align:center;color:var(--muted);font-size:.85rem;margin-top:8px}
+
+/* location — full width dark with overlay card */
+.loc{background:var(--bg2)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.loc-info{padding:56px 48px;background:var(--bg3)}
+.loc-info .eyebrow{margin-bottom:10px}
+.loc-info h2{font-size:2.2rem;font-weight:800;margin-bottom:26px}
+.info-row{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+.info-row .ic{flex:0 0 46px;height:46px;border-radius:12px;background:rgba(224,169,74,.12);border:1px solid var(--line);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.info-row h4{font-weight:800;margin-bottom:2px}
+.info-row p{color:var(--muted);font-size:.96rem}
+.open-badge{display:inline-flex;align-items:center;gap:8px;color:var(--amber);font-weight:700;font-size:.85rem;margin-top:8px}
+.open-badge .p{width:9px;height:9px;border-radius:50%;background:var(--amber);animation:pl 1.6s infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
+.loc-map iframe{width:100%;height:100%;min-height:440px;border:0;display:block;filter:grayscale(.3) invert(.9) hue-rotate(180deg) contrast(.9)}
+
+/* book */
+.book{background:var(--char);position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;inset:0;background:url('assets/img/p05.jpg') center/cover;opacity:.14;filter:grayscale(.2)}
+.book::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,transparent,var(--char) 75%)}
+.book-in{position:relative;z-index:3;max-width:700px;margin:0 auto;text-align:center}
+.form{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:40px;text-align:right;box-shadow:0 40px 80px -30px #000;margin-top:12px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.88rem;color:var(--cream)}
+.field input,.field select,.field textarea{padding:13px 16px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:var(--bg3);color:var(--cream);transition:.2s}
+.field input::placeholder,.field textarea::placeholder{color:#7a7167}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(224,169,74,.12)}
+.field select option{background:var(--bg3)}
+.field textarea{resize:vertical;min-height:90px}
+.submit{width:100%;background:var(--amber);color:var(--char);padding:16px;border:0;border-radius:12px;font-weight:800;font-size:1.08rem;cursor:pointer;transition:.28s;display:flex;align-items:center;justify-content:center;gap:10px}
+.submit:hover{background:var(--amber2);transform:translateY(-2px)}
+.formnote{font-size:.82rem;color:var(--muted);margin-top:14px;text-align:center}
+
+/* footer */
+footer{background:var(--char);color:var(--muted);padding:64px 0 30px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-brand{font-size:1.5rem;font-weight:800;color:var(--cream);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.foot-brand .logo{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--amber2),var(--amber-dk));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--char);font-size:1rem}
+footer h5{color:var(--cream);font-weight:700;margin-bottom:16px;font-size:1.05rem}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+footer a:hover{color:var(--amber)}
+.foot-bot{border-top:1px solid var(--line);padding-top:24px;text-align:center;font-size:.85rem;color:#6f665c}
+.foot-bot .acc{color:var(--amber)}
+
+/* whatsapp */
+.wa{position:fixed;bottom:26px;left:26px;z-index:800;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);transition:.3s}
+.wa:hover{transform:scale(1.1)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:wp 2s infinite;z-index:-1}
+@keyframes wp{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.8);opacity:0}}
+.wa svg{width:32px;height:32px;fill:#fff}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-l{padding:130px 30px 60px;min-height:88vh}
+  .hero-r{min-height:52vh}
+  .hero-r::after{background:linear-gradient(0deg,var(--char),transparent 40%)}
+  nav ul,.cta-top{display:none}
+  .burger{display:flex}
+  .loc-grid{grid-template-columns:1fr}
+  .loc-map iframe{min-height:320px}
+}
+@media(max-width:720px){
+  .about-imgs{grid-template-columns:1fr 1fr}
+  .about-imgs figure:nth-child(3){display:none}
+  .mrow{grid-template-columns:1fr;gap:16px}
+  .mrow .thumb{width:100%;height:190px}
+  .mrow .tag{justify-self:start}
+  .frow{grid-template-columns:1fr}
+  .strip figure,.strip figure.sm{width:78vw;height:380px}
+}
+@media(max-width:520px){
+  section{padding:80px 0}
+  .hero-l h1{font-size:2.6rem}
+  .form{padding:26px 20px}
+  .loc-info{padding:38px 26px}
+}
+</style>
+</head>
+<body>
+<div id="pre"><div class="ring"></div><p>il Postino</p></div>
+
+<header id="hd">
+  <div class="wrap"><div class="nav">
+    <a href="#home" class="brand"><span class="logo">iP</span>il Postino</a>
+    <nav><ul>
+      <li><a href="#about">القصة</a></li>
+      <li><a href="#menu">القائمة</a></li>
+      <li><a href="#gallery">اللحظات</a></li>
+      <li><a href="#loc">الموقع</a></li>
+    </ul></nav>
+    <a href="#book" class="cta-top">احجز الآن</a>
+    <button class="burger" id="bg" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div></div>
+</header>
+
+<div class="ov" id="ov"></div>
+<div class="mmenu" id="mm">
+  <button class="close" id="cl" aria-label="إغلاق">&times;</button>
+  <a href="#home">الرئيسية</a>
+  <a href="#about">القصة</a>
+  <a href="#menu">القائمة</a>
+  <a href="#gallery">اللحظات</a>
+  <a href="#loc">الموقع</a>
+  <a href="#book" class="amber">احجز الآن</a>
+</div>
+
+<!-- HERO split -->
+<section class="hero" id="home">
+  <div class="hero-l">
+    <span class="kicker">PIZZERIA NAPOLETANA · جدة</span>
+    <h1>ليلة إيطالية<span class="it">تبدأ بقطعة بيتزا</span></h1>
+    <p>عجينة مختمرة ببطء، نار الحطب، ومكوّنات طازجة — نصنع لك تجربة نابولية حقيقية تحت أضواء المساء.</p>
+    <div class="hbtns">
+      <a href="#book" class="btn btn-p">احجز طاولتك</a>
+      <a href="#menu" class="btn btn-o">استعرض القائمة</a>
+    </div>
+    <div class="rating-inline">
+      <span class="num">4.6</span>
+      <div><div class="st">★★★★★</div><small>تقييم ضيوفنا على خرائط جوجل</small></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img src="assets/img/p05.jpg" alt="بيتزا نابولية على الحطب">
+    <div class="cap"><span class="acc">Autentica</span> · مخبوزة على الحطب</div>
+  </div>
+</section>
+
+<!-- ABOUT centered -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head rev" style="margin-bottom:34px">
+      <div class="eyebrow">قصتنا</div>
+      <h2 class="h2">فنّ البيتزا كما عرفته <span class="acc">نابولي</span></h2>
+    </div>
+    <div class="about-in rev">
+      <p class="big">نؤمن أن أطيب بيتزا تولد من <em>صبر العجينة</em> ودفء نار الحطب. لذلك نُخمّر عجيننا ببطء، ونختار كل مكوّن بعناية — من الطماطم الناضجة إلى الجبن الطازج.</p>
+      <p>النتيجة؟ حواف مقرمشة، قلب طري، ونكهة تنقلك مباشرة إلى شوارع إيطاليا. هذا ما نقدّمه في إيل بوستينو، في كل طبق ولكل ضيف.</p>
+    </div>
+    <div class="about-imgs rev">
+      <figure><img src="assets/img/p07.jpg" alt="داخل المطعم"></figure>
+      <figure><img src="assets/img/p03.jpg" alt="بيتزا مارغريتا"></figure>
+      <figure><img src="assets/img/p20.jpg" alt="أجواء الجلوس"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- MENU alternating rows -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div class="eyebrow">القائمة</div>
+      <h2 class="h2">مختارات من <span class="acc">مطبخنا</span></h2>
+      <p class="lead">أبرز ما يعشقه ضيوفنا — من البيتزا النابولية إلى الباستا الطازجة والحلويات الإيطالية.</p>
+    </div>
+    <div class="menu-list">
+      <div class="mrow rev"><div class="thumb"><img src="assets/img/p03.jpg" alt="مارغريتا"></div><div class="txt"><h3>مارغريتا <span class="en">Margherita</span></h3><p>صلصة الطماطم، موزاريلا طازجة، وريحان — كلاسيكية نابولي التي لا تُقاوَم.</p></div><span class="tag">الأكثر طلباً</span></div>
+      <div class="mrow rev"><div class="thumb"><img src="assets/img/p08.jpg" alt="بيتزا الشيف"></div><div class="txt"><h3>بيتزا الشيف <span class="en">Speciale</span></h3><p>توليفة غنية من أفضل المكوّنات فوق عجينة مخبوزة على الحطب.</p></div><span class="tag">توصية الشيف</span></div>
+      <div class="mrow rev"><div class="thumb"><img src="assets/img/p25.jpg" alt="بيتزا بوراتا"></div><div class="txt"><h3>بيتزا بوراتا <span class="en">Burrata</span></h3><p>جبن البوراتا الكريمي مع الطماطم والجرجير — لمسة فاخرة.</p></div><span class="tag">فاخرة</span></div>
+      <div class="mrow rev"><div class="thumb"><img src="assets/img/p09.jpg" alt="باستا"></div><div class="txt"><h3>باستا طازجة <span class="en">Pasta</span></h3><p>معكرونة تُحضّر يومياً مع صلصات إيطالية أصيلة تذوب في الفم.</p></div><span class="tag">صناعة يدوية</span></div>
+      <div class="mrow rev"><div class="thumb"><img src="assets/img/p24.jpg" alt="سلطة سيزر"></div><div class="txt"><h3>سلطة سيزر <span class="en">Caesar</span></h3><p>أوراق مقرمشة، صلصة كريمية، ورقائق جبن — بداية منعشة لوجبتك.</p></div><span class="tag">خفيفة</span></div>
+      <div class="mrow rev"><div class="thumb"><img src="assets/img/p22.jpg" alt="تيراميسو"></div><div class="txt"><h3>تيراميسو <span class="en">Tiramisù</span></h3><p>طبقات القهوة والكريمة الغنية بلمسة كاكاو — ختام إيطالي مثالي.</p></div><span class="tag">حلويات</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY filmstrip -->
+<section class="gallery" id="gallery">
+  <div class="wrap sec-head rev">
+    <div class="eyebrow">لحظات</div>
+    <h2 class="h2">من داخل إيل بوستينو</h2>
+    <p class="lead">تجربة بصرية لأجوائنا وأطباقنا — اسحب لاستكشاف المزيد.</p>
+  </div>
+  <div class="strip rev">
+    <figure><img src="assets/img/p02.jpg" alt="بيتزا"></figure>
+    <figure class="sm"><img src="assets/img/p11.jpg" alt="بيتزا"></figure>
+    <figure><img src="assets/img/p10.jpg" alt="باستا"></figure>
+    <figure class="sm"><img src="assets/img/p06.jpg" alt="جلسة"></figure>
+    <figure><img src="assets/img/p16.jpg" alt="بيتزا"></figure>
+    <figure class="sm"><img src="assets/img/p23.jpg" alt="بطاطس"></figure>
+    <figure><img src="assets/img/p01.jpg" alt="بيتزا"></figure>
+    <figure class="sm"><img src="assets/img/p17.jpg" alt="داخل المطعم"></figure>
+    <figure><img src="assets/img/p12.jpg" alt="بيتزا"></figure>
+  </div>
+  <p class="strip-hint">← اسحب لاستعراض الصور →</p>
+</section>
+
+<!-- LOCATION -->
+<section class="loc" id="loc">
+  <div class="wrap">
+    <div class="loc-grid rev">
+      <div class="loc-info">
+        <div class="eyebrow">زُرنا</div>
+        <h2>تجدنا في جدة</h2>
+        <div class="info-row"><div class="ic">📍</div><div><h4>الموقع</h4><p>مدينة جدة — المملكة العربية السعودية</p><span class="open-badge"><span class="p"></span>مفتوح الآن · نستقبلكم يومياً</span></div></div>
+        <div class="info-row"><div class="ic">📞</div><div><h4>الحجز والتواصل</h4><p>0503650985</p></div></div>
+        <div class="info-row"><div class="ic">🕐</div><div><h4>ساعات العمل</h4><p>يومياً من العصر حتى وقت متأخر من الليل</p></div></div>
+        <a href="#book" class="btn btn-p" style="margin-top:14px">احجز طاولتك</a>
+      </div>
+      <div class="loc-map"><iframe src="https://www.google.com/maps?q=il+Postino+Pizzeria+Jeddah&output=embed" loading="lazy" title="موقع إيل بوستينو"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <div class="wrap book-in">
+    <div class="sec-head rev" style="margin-bottom:8px">
+      <div class="eyebrow">احجز الآن</div>
+      <h2 class="h2">احجز طاولتك أو اطلب</h2>
+      <p class="lead">أرسل تفاصيلك وسنستقبل حجزك مباشرة عبر واتساب.</p>
+    </div>
+    <form class="form rev" id="bookForm" onsubmit="return sendWA(event)">
+      <div class="frow">
+        <div class="field"><label>الاسم</label><input type="text" id="f_name" placeholder="اسمك الكريم" required></div>
+        <div class="field"><label>نوع الطلب</label><select id="f_type"><option>حجز طاولة</option><option>طلب استلام</option><option>استفسار عن القائمة</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>عدد الضيوف</label><select id="f_guests"><option>شخص واحد</option><option>شخصان</option><option>٣ - ٤ أشخاص</option><option>٥ - ٦ أشخاص</option><option>أكثر من ٦</option></select></div>
+        <div class="field"><label>التاريخ والوقت</label><input type="text" id="f_time" placeholder="مثال: الجمعة ٩ مساءً" required></div>
+      </div>
+      <div class="field full"><label>ملاحظات إضافية</label><textarea id="f_notes" placeholder="طلب خاص، طاولة قرب النافذة، مناسبة..."></textarea></div>
+      <button type="submit" class="submit">
+        <svg viewBox="0 0 24 24" width="20" fill="#0d0b0a"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
+        إرسال عبر واتساب
+      </button>
+      <p class="formnote">سيتم فتح واتساب برسالة جاهزة تحتوي تفاصيل حجزك</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span class="logo">iP</span>il Postino</div>
+        <p style="max-width:340px">بيتزا نابولية أصيلة وباستا طازجة على الطريقة الإيطالية، في قلب جدة. <span class="acc amber">Buon appetito.</span></p>
+      </div>
+      <div><h5>تصفّح</h5><ul>
+        <li><a href="#about">القصة</a></li>
+        <li><a href="#menu">القائمة</a></li>
+        <li><a href="#gallery">اللحظات</a></li>
+        <li><a href="#book">احجز الآن</a></li>
+      </ul></div>
+      <div><h5>تواصل</h5><ul>
+        <li><a href="https://wa.me/966503650985">واتساب: 0503650985</a></li>
+        <li><a href="tel:0503650985">اتصال مباشر</a></li>
+        <li>جدة · السعودية</li>
+      </ul></div>
+    </div>
+    <div class="foot-bot">© 2026 il Postino Pizzeria · جميع الحقوق محفوظة · <span class="acc">con amore</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966503650985" aria-label="واتساب" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.548-.919zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.767.967-.94 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+
+<script>
+(function(){
+  window.addEventListener('load',function(){var p=document.getElementById('pre');p.style.opacity='0';setTimeout(function(){p.style.display='none'},650);});
+  setTimeout(function(){var p=document.getElementById('pre');if(p){p.style.display='none'}},3000);
+  var hd=document.getElementById('hd');
+  window.addEventListener('scroll',function(){hd.classList.toggle('scr',window.scrollY>40);},{passive:true});
+  var bg=document.getElementById('bg'),mm=document.getElementById('mm'),ov=document.getElementById('ov'),cl=document.getElementById('cl');
+  function openM(){mm.classList.add('open');ov.classList.add('open');}
+  function closeM(){mm.classList.remove('open');ov.classList.remove('open');}
+  bg.addEventListener('click',openM);cl.addEventListener('click',closeM);ov.addEventListener('click',closeM);
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeM);});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.rev').forEach(function(el){io.observe(el);});
+  window.addEventListener('scroll',function(){document.querySelectorAll('.rev:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight-40)el.classList.add('in');});},{passive:true});
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){var id=a.getAttribute('href');if(id.length>1){var t=document.querySelector(id);if(t){ev.preventDefault();t.querySelectorAll('.rev').forEach(function(r){r.classList.add('in');});var y=t.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}}});});
+  setTimeout(function(){document.querySelectorAll('#book .rev').forEach(function(r){r.classList.add('in');});},400);
+})();
+function sendWA(ev){
+  ev.preventDefault();
+  var n=document.getElementById('f_name').value.trim();
+  var t=document.getElementById('f_type').value;
+  var g=document.getElementById('f_guests').value;
+  var tm=document.getElementById('f_time').value.trim();
+  var no=document.getElementById('f_notes').value.trim();
+  var msg='مرحباً il Postino 👋%0A%0A';
+  msg+='الاسم: '+n+'%0A';
+  msg+='نوع الطلب: '+t+'%0A';
+  msg+='عدد الضيوف: '+g+'%0A';
+  msg+='التاريخ والوقت: '+tm+'%0A';
+  if(no) msg+='ملاحظات: '+no+'%0A';
+  msg+='%0Aأرجو تأكيد الحجز، شكراً 🍕';
+  window.open('https://wa.me/966503650985?text='+msg,'_blank');
+  return false;
+}
+</script>
+</body>
+</html>
